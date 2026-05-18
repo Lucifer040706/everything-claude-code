@@ -746,6 +746,8 @@ The project status update should always include:
 
 The GA roadmap is informed by these reference surfaces:
 
+**Original references (unchanged):**
+
 - `stablyai/orca` and `superset-sh/superset` for worktree-native parallel agent
   UX, review loops, and workspace presets.
 - `standardagents/dmux` and `aidenybai/ghast` for terminal/worktree
@@ -760,8 +762,75 @@ The GA roadmap is informed by these reference surfaces:
 - `anthropics/claude-code`, active `sst/opencode` / `anomalyco/opencode`, Zed,
   Codex, Cursor, Gemini, and terminal-only workflows for adapter expectations.
 
+**New references added 2026-05-18 (verified, actively maintained):**
+
+- `langfuse/langfuse` (27k+ stars) — open-source LLM engineering platform:
+  observability, evals, prompt management, datasets, OpenTelemetry-native.
+  Target: Phase 3 (session traces) and Phase 4 (eval datasets).
+- `promptfoo/promptfoo` (21k+ stars) — test prompts, agents, RAGs; red-team
+  and vuln scanning for AI. Used by OpenAI and Anthropic. CI/CD-ready.
+  Target: Phase 4 (skill regression tests) and Phase 5 (security red-teaming).
+- `confident-ai/deepeval` (15k+ stars) — metrics-based LLM eval framework.
+  Target: Phase 4 (pass@k metrics, hallucination detection).
+- `comet-ml/opik` (19k+ stars) — debug, evaluate, and monitor LLM apps, RAG
+  systems, and agentic workflows. Target: Phase 4 eval tracing.
+- `AgentOps-AI/agentops` (5k+ stars) — Python SDK for AI agent monitoring,
+  cost tracking, LLM benchmarking. Integrates with CrewAI, Autogen, Langchain.
+  Target: Phase 3 (cost telemetry and session HUD).
+- `Pimzino/spec-workflow-mcp` (4k+ stars) — MCP server with real-time web
+  dashboard for AI-assisted dev workflows. Target: Phase 2 (adapter health).
+- `appcypher/awesome-mcp-servers` (5k+ stars) — canonical MCP server index.
+  Target: Phase 2 (MCP adapter matrix) and Phase 3 (session tooling).
+- `bytedance/deer-flow` (68k+ stars) — ByteDance's long-horizon SuperAgent
+  harness with sandboxes, memories, subagents, skills, message gateway.
+  Target: Phase 3 (session control plane patterns) and Phase 4 (eval loops).
+- `Tencent/AI-Infra-Guard` (3k+ stars) — full-stack AI red teaming: Agent
+  Scan, Skills Scan, MCP scan, LLM jailbreak evaluation.
+  Target: Phase 5 (AgentShield corpus and red-team coverage).
+- `splx-ai/agentic-radar` (969 stars) — security scanner for LLM agentic
+  workflows covering MCP, agentic frameworks, and AI red teaming.
+  Target: Phase 5 (supply-chain and MCP threat coverage).
+- `msoedov/agentic_security` (1k+ stars) — LLM vulnerability scanner and
+  fuzzing kit. Target: Phase 5 (jailbreak corpus and regression fixtures).
+- `mlflow/mlflow` (26k+ stars) — open-source AI engineering platform for
+  agents, LLMs, and ML models. Debug, evaluate, monitor, and optimize.
+  Target: Phase 4 (eval artifact tracking) and Phase 6 (hosted analysis jobs).
+- `obra/superpowers` (in-account) — composable skill methodology: brainstorming
+  → writing-plans → subagent-driven-development → TDD → code-review →
+  finishing-branch. **Mandatory execution wrapper for all phases 2-7.**
+- `AlexsJones/llmfit` (in-account) — hardware-aware LLM selection TUI/CLI.
+  `llmfit recommend --json` drives model routing in Phases 2, 3, 4, and 6.
+- `vibrantlabsai/ragas` (14k+ stars) — canonical RAG evaluation framework;
+  faithfulness, answer relevancy, context precision/recall metrics.
+  Target: Phase 4 (RAG/eval loop quality gates).
+- `Arize-ai/phoenix` (9.7k+ stars) — AI observability and evaluation platform;
+  LLM traces, evals, datasets, prompt management; OpenTelemetry-native.
+  Target: Phase 3 (session traces and agent observability).
+- `Arize-ai/openinference` (976 stars) — OpenTelemetry instrumentation for AI;
+  covers LangChain, LangGraph, OpenAI, MCP, Vercel AI SDK.
+  Target: Phase 3 (OTel session spans per tool call).
+- `openlit/openlit` (2.4k+ stars) — OpenTelemetry-native LLM observability;
+  GPU monitoring, guardrails, evals, prompt management; 50+ integrations.
+  Target: Phase 3 (GPU cost telemetry in HUD dashboard).
+- `thedotmack/claude-mem` (76k+ stars) — persistent context across agent
+  sessions; captures, compresses, injects relevant context; works with Claude
+  Code, Codex, Gemini, Copilot, OpenCode.
+  Target: Phase 3 (session snapshot and context persistence design reference).
+- `triggerdotdev/trigger.dev` (15k+ stars) — build and deploy fully-managed
+  AI agents and workflows; background jobs, scheduler, MCP server support.
+  Target: Phase 6 (hosted analysis job scheduling patterns).
+- `crewAIInc/crewAI` (51k+ stars) — role-playing autonomous AI agents;
+  orchestration patterns for collaborative multi-agent intelligence.
+  Target: Phase 4 (eval loop subagent orchestration patterns) and
+  Phase 3 (session control plane design reference).
+- `langgenius/dify` (141k+ stars) — production-ready agentic workflow platform;
+  RAG, orchestration, MCP, 100+ LLM integrations; TypeScript.
+  Target: Phase 3 (workflow state machine patterns) and Phase 6 (hosted job
+  dispatch architecture reference).
+
 The output of this reference work should be concrete ECC deltas, not a second
-strategy memo.
+strategy memo. Every new reference above must produce at least one merged PR,
+new skill, or acceptance criterion update before the milestone closes.
 
 ## Milestones
 
@@ -781,24 +850,70 @@ Acceptance:
 - Plugin publication/contact paths for Claude and Codex are documented with
   owner, required artifacts, and submission status.
 
-### 2. Harness Adapter Compliance Matrix And Scorecard Onramp
+### 2. Harness Adapter Compliance Matrix, Scorecard Onramp, And MCP Integration Hub
 
 Target: 2026-05-31
+
+**What changed from original:** Extended from a static matrix doc to a live,
+CI-backed adapter health system with MCP integration mapping and hardware-aware
+model routing guidance per harness.
 
 Acceptance:
 
 - Adapter matrix covers Claude Code, Codex, OpenCode, Cursor, Gemini,
   Zed-adjacent surfaces, dmux, Orca, Superset, Ghast, and terminal-only use.
-- Each adapter has supported assets, unsupported surfaces, install path,
-  verification command, and risk notes.
+- Each adapter row includes: supported assets, unsupported surfaces, install
+  path, verification command, risk notes, **and hardware-optimal model
+  recommendation from `llmfit recommend --json`**.
 - Harness audit remains 70/70 and gains a public onramp that explains how teams
   use the scorecard.
 - Reference findings are converted into concrete adapter, observability, or
   operator-surface deltas.
+- **NEW:** Live adapter health check CI job runs on every PR touching harness
+  configs and emits a pass/fail table per adapter.
+- **NEW:** MCP adapter sub-matrix maps which MCP servers from
+  `appcypher/awesome-mcp-servers` are compatible with each harness, with
+  install path and risk classification.
+- **NEW:** `spec-workflow-mcp` integration as a reference implementation for
+  real-time workflow monitoring within the adapter matrix.
+- **NEW:** `npm run harness:adapter-health` command emits JSON with current
+  status per adapter and surfaces deltas since last run.
+- **NEW:** Public scorecard API endpoint (`/api/adapter-matrix`) returns the
+  live matrix as JSON for downstream tooling and dashboards.
 
-### 3. Local Observability, HUD/Status, And Session Control Plane
+Execution Methodology (mandatory):
+
+1. `superpowers/brainstorming` — enumerate all harness surfaces before writing
+   matrix rows; do not assume prior matrix is complete.
+2. `superpowers/writing-plans` — one task per adapter row; each task specifies
+   exact file paths, verification command, and `llmfit` output to embed.
+3. `superpowers/subagent-driven-development` — dispatch one subagent per
+   adapter family in parallel; spec-compliance review first, quality second.
+4. `superpowers/test-driven-development` — adapter health CI job is written
+   test-first: define the failing health check, then implement the adapter path.
+5. `superpowers/requesting-code-review` — run checklist before any matrix PR.
+6. `everything-claude-code/workspace-surface-audit` — auto-detect which harness
+   dirs exist locally before adding manual matrix rows.
+7. `everything-claude-code/agent-architecture-audit` — verify adapter boundaries
+   match the session-adapter contract delivered in Phase 1.
+8. `llmfit` — `llmfit recommend --use-case coding --json` captures hardware
+   baseline per operator and embeds the top model recommendation per harness
+   surface in the matrix notes.
+
+Contingency: If MCP sub-matrix blocks the milestone deadline, ship the core
+adapter matrix first and track MCP as a fast-follow under ITO-60.
+
+---
+
+### 3. Local Observability, Terminal HUD, Session Control Plane, And Cost Telemetry
 
 Target: 2026-06-07
+
+**What changed from original:** Added a real terminal HUD built on `ratatui`
+patterns (from llmfit), AgentOps cost telemetry integration, OpenTelemetry
+session traces via langfuse, and a genuine session control plane with snapshot
+export. The "HUD gap" identified in the ecosystem analysis (no well-starred
+Claude Code-specific TUI exists) becomes a first-class ECC deliverable.
 
 Acceptance:
 
@@ -810,10 +925,58 @@ Acceptance:
   merge queue, and conflict queue.
 - Linear/GitHub/handoff sync model is explicit enough for real-time progress
   tracking.
+- **NEW:** Terminal HUD (`ecc hud`) renders a live, key-navigable dashboard
+  for Claude Code sessions using `ratatui`-inspired layout (same stack as
+  llmfit). Displays: active agent, tool call log, context budget %, cost
+  running total, active worktrees, queue depth, and risk signals.
+- **NEW:** AgentOps (`AgentOps-AI/agentops`) integration emits session events
+  to the AgentOps SDK — cost per session, tool call count, error rate, and
+  agent handoff events — as an opt-in telemetry backend.
+- **NEW:** OpenTelemetry traces exported to langfuse (`langfuse/langfuse`) for
+  every Claude Code session: one span per tool call, parent span per agent
+  turn, session root span. Enables cross-session diff and regression detection.
+- **NEW:** `ecc session snapshot --export json` writes a machine-readable
+  session state file compatible with the Phase 1 session-adapter contract.
+- **NEW:** `llmfit serve` REST API wired into the HUD cost panel — surfaces
+  real-time tok/s and VRAM usage for any active local provider (Ollama, MLX,
+  llama.cpp) alongside Claude API costs.
+- **NEW:** Web dashboard at `ecc hud --web` (port 8181) mirrors the terminal
+  HUD for remote operator access, using the same data layer as the TUI.
 
-### 4. Self-Improving Harness Evaluation Loop
+Execution Methodology (mandatory):
 
-Target: 2026-06-10
+1. `superpowers/using-git-worktrees` — create isolated worktree `hud-v1`
+   before any TUI code; verify clean test baseline including 70/70 harness
+   audit and 21/21 observability readiness.
+2. `superpowers/writing-plans` — break into: (a) data layer, (b) TUI layout,
+   (c) AgentOps integration, (d) langfuse trace export, (e) web mirror.
+3. `superpowers/subagent-driven-development` — components (a)-(e) run in
+   parallel subagents; convergence at integration test.
+4. `superpowers/test-driven-development` — every data layer method has a
+   unit test before the TUI consumes it.
+5. `everything-claude-code/dmux-workflows` — session control plane design
+   maps to dmux primitives for worktree multiplexing.
+6. `everything-claude-code/context-budget` — HUD context panel uses the
+   `context-budget` skill for real-time token usage calculation.
+7. `everything-claude-code/strategic-compact` — session snapshot format uses
+   `strategic-compact` compaction logic to stay within token budgets.
+8. `llmfit bench` — before wiring the HUD cost panel to a local provider,
+   run `llmfit bench` to capture a baseline tok/s measurement for comparison.
+
+Contingency: Terminal HUD is the MVP; if TUI development overruns, ship the
+web dashboard only and track the `ratatui` TUI as a fast-follow.
+
+---
+
+### 4. Self-Improving Harness Evaluation Loop, Promptfoo Integration, And Skill Quality Gates
+
+Target: 2026-06-17
+
+**What changed from original:** Original target was June 10 (only 3 days after
+Phase 3 — unrealistic). Moved to June 17. Added promptfoo for systematic skill
+testing, deepeval for metrics-based evaluation, langfuse for eval dataset
+management, and pass@k skill quality gates that run on every PR. The eval loop
+is now _automated and CI-backed_, not just a prototype.
 
 Acceptance:
 
@@ -824,10 +987,68 @@ Acceptance:
   mutating configs.
 - RAG/reference-set design covers vetted ECC patterns, team history, CI
   failures, diffs, review outcomes, and harness config quality.
+- **NEW:** `promptfoo/promptfoo` integration: every skill in `skills/` has a
+  `promptfooconfig.yaml` defining at minimum 3 test cases (happy path, edge
+  case, adversarial). `npm run eval:skills` runs all skill evals and reports
+  pass rate.
+- **NEW:** `deepeval` metrics gate in CI: Faithfulness ≥ 0.8, Answer
+  Relevancy ≥ 0.85, and Hallucination ≤ 0.15 are required for skills tagged
+  `factual`. PRs touching factual skills must include deepeval evidence.
+- **NEW:** Langfuse eval datasets: curated golden traces for the top 20 most-
+  used skills are stored as langfuse datasets and re-run on each major version
+  bump.
+- **NEW:** Pass@k skill reliability dashboard: skills are scored on 5 repeated
+  runs; skills below pass@3 threshold are flagged in the harness audit.
+- **NEW:** `mlflow/mlflow` experiment tracking for all eval runs — artifacts,
+  metrics, and model versions logged to a local MLflow server for cross-version
+  comparison.
+- **NEW:** Self-improving loop: promptfoo red-team failures feed back into
+  `rules/` and `CLAUDE.md` additions via a structured "eval-to-rule" pipeline.
+  No blind mutation — every proposed rule change requires a confirming eval run
+  before merge.
+- **NEW:** `npm run eval:red-team` runs the AgentShield prompt-injection corpus
+  through promptfoo and blocks merge if any injection scenario passes.
 
-### 5. AgentShield Enterprise Security Platform
+Execution Methodology (mandatory):
 
-Target: 2026-06-14
+1. `superpowers/brainstorming` — define what "a passing skill" means before
+   writing any eval config; agree on the pass@k threshold and metrics weights.
+2. `superpowers/writing-plans` — tasks: (a) promptfoo config schema,
+   (b) deepeval CI integration, (c) langfuse dataset seeding,
+   (d) pass@k dashboard, (e) MLflow tracking, (f) self-improving loop.
+3. `superpowers/test-driven-development` — eval runner is itself tested:
+   write a failing test for a known-bad skill response, confirm it fails in
+   the eval, then write the passing skill version.
+4. `superpowers/verification-before-completion` — before closing this
+   milestone, re-run all evals on `main` and verify no regressions.
+5. `everything-claude-code/eval-harness` — use the EDD framework as the
+   top-level eval orchestrator; promptfoo and deepeval are invoked by it.
+6. `everything-claude-code/mle-workflow` — MLflow experiment tracking setup
+   follows the `mle-workflow` skill conventions.
+7. `everything-claude-code/gan-style-harness` — adversarial skill testing
+   (eval-to-rule loop) follows the GAN pattern: generator proposes, discriminator
+   evaluates, both improve.
+8. `everything-claude-code/verification-loop` — the self-improving loop
+   wraps `verification-loop` as the promotion gate; no rule change ships
+   without a green verification run.
+9. `llmfit bench` — before running deepeval at scale, benchmark candidate
+   local models with `llmfit bench --provider ollama --quality` to select
+   the best cost/quality trade-off for eval tasks.
+
+Contingency: If promptfoo integration overruns, ship the langfuse golden traces
+and pass@k dashboard; track deepeval and MLflow as fast-follow under ITO-62.
+
+---
+
+### 5. AgentShield Enterprise Security Platform, AI Red-Team Coverage, And OWASP LLM Compliance
+
+Target: 2026-06-24
+
+**What changed from original:** Original target was June 14. Moved to June 24
+for realistic sequencing after Phase 4. Added Tencent AI-Infra-Guard patterns,
+agentic-radar MCP scan coverage, OWASP LLM Top 10 compliance checker, and
+CycloneDX SBOM generation. The security platform is now cross-validated against
+three independent scanning frameworks, not just AgentShield's own corpus.
 
 Acceptance:
 
@@ -849,10 +1070,66 @@ Acceptance:
 - Native PDF export is not a GA blocker unless an enterprise/compliance
   workflow requires a generated PDF file instead of the self-contained HTML
   report and browser print-to-PDF path.
+- **NEW:** OWASP LLM Top 10 (2025) compliance checker implemented as a GitHub
+  Action: each of the 10 categories has at least 5 test fixtures, and the
+  action emits a compliance score (pass/warn/fail per category) on every PR.
+- **NEW:** `Tencent/AI-Infra-Guard` scan patterns integrated into AgentShield
+  corpus — specifically Agent Scan, Skills Scan, and MCP Scan categories.
+  50+ new detection rules added from AI-Infra-Guard's open corpus.
+- **NEW:** `splx-ai/agentic-radar` MCP workflow scan patterns integrated as a
+  dedicated AgentShield "MCP threat" policy pack covering prompt injection via
+  MCP, tool call hijacking, and server impersonation scenarios.
+- **NEW:** `msoedov/agentic_security` fuzzing scenarios added to the
+  prompt-injection regression benchmark — 30+ jailbreak variants, role-
+  confusion attacks, and indirect injection via tool outputs.
+- **NEW:** CycloneDX SBOM generated on every release (`npm run sbom:generate`)
+  with machine-readable component inventory for npm, pip, and Rust crates.
+  SBOM is published as a release artifact and verified in Supply-Chain Watch.
+- **NEW:** `promptfoo/promptfoo` red-team runner (`npm run security:red-team`)
+  executes the full injection corpus against the active CLAUDE.md and rules
+  surface; blocks merge if any HIGH severity scenario passes.
+- **NEW:** AgentShield enterprise evidence pack now includes a cross-scanner
+  comparison section: findings confirmed by ≥2 scanners are marked HIGH
+  confidence; findings from only one scanner are marked REVIEW.
 
-### 6. ECC Tools Billing, Deep Analysis, PR Checks, And Linear Sync
+Execution Methodology (mandatory):
 
-Target: 2026-06-21
+1. `superpowers/systematic-debugging` — for every false-positive class, apply
+   the 4-phase root-cause process: reproduce, isolate, fix, verify. No corpus
+   patch without a confirmed reproduction.
+2. `superpowers/test-driven-development` — new detection rules are test-driven:
+   write the failing fixture (undetected attack), verify it fails the scan,
+   add the rule, verify it now passes.
+3. `superpowers/requesting-code-review` — cross-scanner comparison section
+   requires a dedicated code review before landing.
+4. `everything-claude-code/the-security-guide` — all new detection rules must
+   pass the security guide checklist (injection, exfiltration, privilege
+   escalation, data leakage categories).
+5. `everything-claude-code/agent-architecture-audit` — MCP threat pack
+   design reviewed against the Phase 1 session-adapter contract.
+6. `everything-claude-code/santa-method` — rule triage uses the Santa method:
+   classify each AI-Infra-Guard pattern as Nice (ship), Naughty (reject), or
+   Review (human decision) before adding to corpus.
+7. `everything-claude-code/security-review` — new policy packs undergo the
+   `security-review` skill before publication.
+8. `llmfit recommend --use-case coding` — for the OWASP compliance checker,
+   use llmfit to select the best local model for running inference-based checks
+   (hallucination detection, prompt injection classification) within budget.
+
+Contingency: OWASP compliance checker and CycloneDX SBOM are MVPs. If the
+cross-scanner comparison overruns, ship it as a fast-follow under ITO-63.
+
+---
+
+### 6. ECC Tools Billing, Deep Analysis, PR Checks, Linear Sync, And Cost Optimization Engine
+
+Target: 2026-07-05
+
+**What changed from original:** Original target was June 21. Moved to July 5
+for realistic sequencing. Added a cost optimization engine powered by llmfit,
+bidirectional Linear ↔ GitHub sync (not just Linear push), and a real-time
+billing telemetry dashboard. The hosted analysis jobs are extended with
+mlflow-backed experiment tracking for deep-analysis evidence.
 
 Acceptance:
 
@@ -913,10 +1190,68 @@ Acceptance:
   stale-PR salvage work remains tracked without opening extra PR shells.
 - Follow-up generation caps automatic GitHub object creation and keeps overflow
   findings in a copy-ready project sync backlog.
+- **NEW:** Cost optimization engine (`npm run cost:optimize`): calls
+  `llmfit recommend --json` to score available models against current usage
+  patterns and emits a ranked list of model substitutions that maintain quality
+  while reducing inference cost. Evidence required before any model routing
+  change is approved.
+- **NEW:** Bidirectional Linear ↔ GitHub sync: Linear status changes propagate
+  to GitHub issue labels, and GitHub PR merges update Linear issue status.
+  Implemented via Linear webhooks + GitHub App, not polling.
+- **NEW:** Real-time billing telemetry dashboard at `/dashboard/billing` (same
+  Cloudflare Worker as existing ECC-Tools app): daily spend by provider, model,
+  and hosted job type; anomaly alerts when cost exceeds rolling 7-day average
+  by >20%.
+- **NEW:** MLflow experiment tracker wired into all 6 hosted analysis jobs:
+  each job run is logged as an MLflow run with input artifacts, findings count,
+  severity distribution, and execution time. Cross-run comparison available at
+  `/dashboard/experiments`.
+- **NEW:** `AgentOps-AI/agentops` cost tracking wired into ECC-Tools API
+  layer: every model call in hosted analysis jobs emits an AgentOps event with
+  token count, model ID, and cost estimate.
 
-### 7. Legacy Audit And Stale-Work Salvage Closure
+Execution Methodology (mandatory):
 
-Target: 2026-06-15
+1. `superpowers/executing-plans` — this milestone has the highest task count;
+   use batch execution with explicit human checkpoints after billing gates,
+   Linear sync, and cost optimization engine.
+2. `superpowers/dispatching-parallel-agents` — hosted analysis jobs (ci-diag,
+   security-review, harness-compat, ref-eval, ai-routing, team-backlog) run
+   concurrently as parallel subagents; merge only after all 6 pass their
+   acceptance tests.
+3. `superpowers/finishing-a-development-branch` — billing and payment changes
+   must go through the full finish workflow including PR review and explicit
+   "merge" decision (no auto-squash).
+4. `everything-claude-code/production-scheduling` — cost optimization engine
+   uses `production-scheduling` patterns for rate limiting and queue management.
+5. `everything-claude-code/plan-orchestrate` — the 6 hosted jobs are
+   orchestrated using `plan-orchestrate` skill conventions.
+6. `everything-claude-code/context-budget` — every hosted analysis job tracks
+   its own context budget and terminates gracefully if within 10% of limit.
+7. `everything-claude-code/cost-tracking` — job cost reporting uses the
+   `cost-tracking` skill's accounting model.
+8. `everything-claude-code/token-budget-advisor` — model routing decisions in
+   hosted jobs are validated against `token-budget-advisor` thresholds before
+   shipping.
+9. `llmfit recommend --use-case coding --json --limit 10` — cost optimization
+   engine seed data. Run weekly and cache results in `data/model-recommendations.json`.
+
+Contingency: If Marketplace Pro billing-state is not verified in time, ship the
+cost optimization engine and bidirectional sync first. Billing announcement
+remains gated on ITO-61 resolution.
+
+---
+
+### 7. Legacy Audit, Stale-Work Salvage, Repository Archaeology, And Documentation Debt Closure
+
+Target: 2026-07-12
+
+**What changed from original:** Original target was 2026-06-15, which was
+6 days BEFORE Milestone 6 (2026-06-21) — a chronological impossibility. Fixed
+to 2026-07-12. Extended scope to include automated repository archaeology via
+`skill-stocktake` and `codebase-onboarding`, a documentation debt inventory,
+and a "skills graduation" process that promotes battle-tested generated skills
+into curated `skills/` with full provenance.
 
 Acceptance:
 
@@ -931,6 +1266,53 @@ Acceptance:
   maintainer branches with attribution.
 - #1687 localization leftovers are handled only by translator/manual review,
   not blind cherry-pick.
+- **NEW:** Automated legacy detection CI job (`npm run audit:legacy`) scans
+  `legacy-command-shims/`, `~/.cluster-swarm/handoffs/`, and any `_legacy-*`
+  directories, emitting a machine-readable inventory with last-modified date,
+  size, and salvage classification.
+- **NEW:** Documentation debt inventory (`docs/debt-inventory.md`): all docs
+  older than 90 days with no linked PR evidence are flagged. Stale docs are
+  either updated, archived, or deleted with a salvage note.
+- **NEW:** Skills graduation process: generated/imported skills in
+  `~/.claude/skills/` that have been in production use for ≥30 days are
+  reviewed against the `writing-skills` skill criteria and, if passing, promoted
+  to `skills/` with full provenance metadata (origin, import date, validation
+  run, reviewer).
+- **NEW:** `WORKING-CONTEXT.md` reset: after this milestone closes, the file
+  is regenerated from current repo state (not manually edited) using
+  `skill-stocktake` + `codebase-onboarding` output as the source of truth.
+  Auto-regeneration cadence: weekly, after each major milestone.
+- **NEW:** Orphaned handoff pruner: `~/.cluster-swarm/handoffs/` entries older
+  than 60 days and not linked to any open Linear issue or PR are archived to
+  `docs/handoffs/archive/` with a manifest entry.
+- **NEW:** Cross-repo consistency check: verify that `superpowers`, `llmfit`,
+  and `everything-claude-code` are all on compatible versions of shared
+  dependencies (Node >=18, Rust stable) and that no repo has stale `main`
+  branches that diverge from the active release state.
+
+Execution Methodology (mandatory):
+
+1. `superpowers/brainstorming` — triage sessions for legacy inventory: what
+   to salvage, what to archive, what to delete. No deletion without triage.
+2. `superpowers/writing-plans` — salvage plan documents exact source PR,
+   target skill path, and required adaptations for each salvage candidate.
+3. `superpowers/receiving-code-review` — all salvage ports require a review
+   that confirms the ported content is ECC-native (no external runtime leakage,
+   no personal paths, no secrets).
+4. `everything-claude-code/skill-stocktake` — automated catalog audit confirms
+   public `skills/` count matches `agent.yaml` export surface.
+5. `everything-claude-code/codebase-onboarding` — `WORKING-CONTEXT.md`
+   regeneration uses the `codebase-onboarding` skill output as input.
+6. `everything-claude-code/rules-distill` — documentation debt items that
+   represent implicit project rules are distilled into explicit `rules/` entries
+   rather than deleted.
+7. `llmfit recommend --use-case general --json` — if any skill graduation
+   involves an LLM-selection decision, capture the hardware-appropriate model
+   recommendation as part of the provenance metadata.
+
+Contingency: Skills graduation and WORKING-CONTEXT.md auto-regeneration are
+stretch goals. Core deliverable is the legacy inventory, handoff pruner, and
+documentation debt inventory.
 
 ## Next Engineering Slices
 

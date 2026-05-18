@@ -270,3 +270,66 @@ Define a repo-wide policy for:
 - The policy clearly states what is publishable vs local-only
 - Follow-on implementation work is split into concrete, bounded PR-sized steps
 ```
+
+## Issue 5
+
+### Title
+
+Define governance and visibility past the tool call
+
+### Labels
+
+- `enhancement`
+
+### Body
+
+```md
+## Problem
+
+ECC surfaces agent actions through tool calls, but once a tool call completes
+there is currently no durable, operator-visible record of what happened, what
+was decided, and why.
+
+This creates several problems:
+
+- operators cannot audit what an agent did during a session without manually
+  reading raw session history
+- governance decisions (approve, deny, override) made during a session are
+  not captured in a form that downstream consumers can use
+- cross-session patterns (repeated denials, systematic tool misuse, emerging
+  prompt injection) are invisible because no aggregation layer exists past
+  the individual call
+
+## Scope
+
+Define the governance and visibility contract for the ECC control plane:
+
+- what events must be emitted after a tool call completes
+- what fields each event must carry (session ID, tool name, inputs, output
+  summary, decision type, actor, timestamp, risk classification)
+- where events are persisted (structured log, SQLite, or handoff file)
+- how operators query and inspect past decisions
+- how the governance layer connects to the ECC 2.0 adapter contract from
+  Issue 3
+
+## Non-Goals
+
+- Full audit UI in the same issue
+- Remote multi-user event streaming
+- Monetization or billing integration
+
+## Acceptance Criteria
+
+- A documented governance event schema exists and is versioned
+- Tool call completions in ECC-managed sessions emit governance events
+  consistently
+- `ecc governance list` (or equivalent) allows operators to inspect past
+  decisions filtered by session, tool, or risk level
+- The schema clearly separates factual event data from operator annotations
+- Integration tests cover event emission, storage, and retrieval
+- The design explicitly states which events are local-only vs exportable
+```
+
+> **Note:** This issue body was missing from the original March 12 bundle.
+> Added 2026-05-18 to complete the 5-issue set. Issue was posted to GitHub
+> as `#425` alongside the other four issues in the bundle.
